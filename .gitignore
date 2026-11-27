@@ -1,0 +1,9 @@
+# Sequencing data, reference databases and outputs stay out of git
+data/raw/*
+data/reference/*
+results/*
+!**/.gitkeep
+*.fastq
+*.fastq.gz
+*.fq.gz
+.DS_Store

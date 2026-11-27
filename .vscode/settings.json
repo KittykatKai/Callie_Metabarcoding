@@ -1,0 +1,17 @@
+{
+  // Sequencing files are large: keep VS Code from indexing or watching them
+  "files.watcherExclude": {
+    "**/data/**": true,
+    "**/results/**": true
+  },
+  "search.exclude": {
+    "**/data/**": true,
+    "**/results/**": true
+  },
+  "files.associations": {
+    "*.fasta": "plaintext",
+    "*.fastq": "plaintext"
+  },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}

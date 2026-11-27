@@ -1,0 +1,10 @@
+>read1 {"sample":"GIB_001","marker":"trnL"}
+ACGTACGTACGTACGTACGTAAGGCTTA
+>read2 {"sample":"GIB_001","marker":"trnL"}
+ACGTACGTACGTACGTACGTAAGGCTTA
+>read3 {"sample":"GIB_002","marker":"trnL"}
+ACGTACGTACGTACGTACGTAAGGCTTA
+>read4 {"sample":"GIB_002","marker":"trnL"}
+ACGTACGTACGTACGTACGTAAGGCTTC
+>read5 {"sample":"GIB_002","marker":"trnL"}
+ACGTAC
