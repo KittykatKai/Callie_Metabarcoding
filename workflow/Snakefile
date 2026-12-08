@@ -1,0 +1,90 @@
+# sedaDNA metabarcoding pipeline with OBITools4.
+#
+# Run from the repository root with the snakemake environment active
+# (conda activate snakemake):
+#   snakemake -n            dry run: lists the jobs without running them
+#   snakemake --cores 4     runs the workflow
+#   snakemake --configfile config/config_full.yaml --cores 4
+#                           runs it on another dataset
+
+configfile: "config/config_test.yaml"
+
+OUTDIR = config["run"]["outdir"]
+LIBRARY = config["run"]["name"]
+
+
+rule all:
+    input:
+        expand(f"{OUTDIR}/{{library}}/03_demultiplexed.fastq", library=LIBRARY),
+
+
+# 1. Pair the forward and reverse reads of each fragment.
+#    The reads are taken from the config for now; with several libraries,
+#    make these inputs depend on the {library} wildcard.
+rule pair_reads:
+    input:
+        r1=config["inputs"]["reads"]["forward"],
+        r2=config["inputs"]["reads"]["reverse"],
+    output:
+        f"{OUTDIR}/{{library}}/01_paired.fastq",
+    params:
+        min_overlap=config["params"]["pairing"]["min_overlap"],
+        min_identity=config["params"]["pairing"]["min_identity"],
+    log:
+        f"{OUTDIR}/{{library}}/logs/01_pair_reads.log",
+    threads: 4
+    shell:
+        "obipairing --max-cpu {threads} --no-progressbar "
+        "--min-overlap {params.min_overlap} "
+        "--min-identity {params.min_identity} "
+        "-F {input.r1} -R {input.r2} "
+        "> {output} 2> {log}"
+
+
+# 2. Keep only read pairs that aligned. obipairing labels each pair with
+#    mode "alignment" or "join"; joined pairs were only stuck end to end.
+rule keep_aligned:
+    input:
+        f"{OUTDIR}/{{library}}/01_paired.fastq",
+    output:
+        f"{OUTDIR}/{{library}}/02_aligned.fastq",
+    log:
+        f"{OUTDIR}/{{library}}/logs/02_keep_aligned.log",
+    threads: 4
+    shell:
+        "obigrep --max-cpu {threads} --no-progressbar "
+        "-p 'annotations.mode == \"alignment\"' "
+        "{input} > {output} 2> {log}"
+
+
+# 3. Assign each read to its PCR from the tags, trim tags and primers, and
+#    annotate reads with the extra columns of the sample sheet.
+#    For the test, the sample sheet is the tag map from the config. Your
+#    cleaning script (metadata joined to the plate map) will produce it later.
+rule demultiplex:
+    input:
+        reads=f"{OUTDIR}/{{library}}/02_aligned.fastq",
+        sample_sheet=config["inputs"]["tagmap"],
+    output:
+        assigned=f"{OUTDIR}/{{library}}/03_demultiplexed.fastq",
+        unassigned=f"{OUTDIR}/{{library}}/03_unassigned.fastq",
+    params:
+        primer_mismatches=config["params"]["demultiplex"]["primer_mismatches"],
+    log:
+        f"{OUTDIR}/{{library}}/logs/03_demultiplex.log",
+    threads: 4
+    shell:
+        "obimultiplex --max-cpu {threads} --no-progressbar "
+        "-s {input.sample_sheet} "
+        "-e {params.primer_mismatches} "
+        "-u {output.unassigned} "
+        "{input.reads} > {output.assigned} 2> {log}"
+
+
+# Still to write:
+#   build the sample sheet (your cleaning script: metadata joined to the plate map)
+#   4  obiuniq      dereplicate, keeping read counts per PCR
+#   5  obigrep      length limits, drop singletons
+#   6  obiclean     flag PCR and sequencing errors
+#   7  obitag       assign taxonomy
+#   8  obicsv / obimatrix   export the table

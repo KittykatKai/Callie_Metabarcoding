@@ -1,0 +1,31 @@
+# Configuration for the wolf test run.
+# Paths are relative to the repository root. The pairing and demultiplexing
+# values suit the wolf test; get the lab's values before running real data.
+# For the real data, copy this file to config_full.yaml and change the values;
+# switch between them with: snakemake --configfile config/<file>.yaml
+
+run:
+  name:                 wolf            # short name for this library, used in output file names
+  outdir:               results/test    # folder for every output of this run
+
+inputs:
+  reads:
+    forward:            data/raw/wolf/wolf_F.fastq    # R1 FASTQ
+    reverse:            data/raw/wolf/wolf_R.fastq    # R2 FASTQ
+  tagmap:               tests/wolf/tagmap_wolf.csv    # obimultiplex sample file (CSV), one row per PCR
+  metadata:             tests/wolf/metadata_wolf.csv    # cleaned metadata (CSV), one row per extraction
+  reference_db:         data/reference/wolf/db_v05_r117.fasta.gz    # reference database for obitag
+  taxonomy:             data/reference/taxonomy/ncbitaxo_20261127.tgz    # NCBI taxonomy archive
+
+params:
+  pairing:              # obipairing
+    min_overlap:        10      # shortest overlap allowed between forward and reverse read (bp); wolf tutorial value
+    min_identity:       0.8     # lowest share of matching bases in the overlap (0 to 1); wolf tutorial value
+  demultiplex:          # obimultiplex
+    primer_mismatches:  2       # mismatches allowed when matching each primer; OBITools4 default
+
+# Add settings for later steps here as you write their rules, for example:
+#   filtering   obigrep length limits and minimum count
+#   cleaning    obiclean
+#   assignment  obitag
+# For the real data, nest those under each marker (trnL, 16S), because their values differ.

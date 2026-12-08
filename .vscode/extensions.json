@@ -1,5 +1,6 @@
 {
   "recommendations": [
+    "snakemake.snakemake-lang",
     "timonwong.shellcheck",
     "mads-hartmann.bash-ide-vscode",
     "mechatroner.rainbow-csv",

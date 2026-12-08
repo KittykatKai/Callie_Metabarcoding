@@ -1,0 +1,14 @@
+# Conda environment for running the pipeline.
+# Create it with:   conda env create -f environment.yml
+# Then activate:    conda activate snakemake
+#
+# OBITools4 is installed separately (see README), because conda has no
+# Apple Silicon build of it.
+name: snakemake
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python>=3.11
+  - snakemake=9.24

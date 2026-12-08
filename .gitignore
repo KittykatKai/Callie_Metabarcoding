@@ -7,3 +7,4 @@ results/*
 *.fastq.gz
 *.fq.gz
 .DS_Store
+.snakemake/

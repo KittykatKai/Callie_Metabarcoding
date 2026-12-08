@@ -1,0 +1,7 @@
+id_code,sample_id,ext_id,lib_id,seq_id,sp,material,core,depth,cal_age,ext_date,run_code,smethod,coring_year,weight,site,qubit_ng_ul,qubit_flag,fa,sample_type
+WLF_Seda_001,WLF_seda_10-12,WLF_Seda_001_E1,TST001,T001,seda,faeces,,10-12,,2026-11-27,TEST01,barcode,2025,0.301,WLF,6.20,,,sample
+WLF_Seda_002,WLF_seda_20-22,WLF_Seda_002_E1,TST001,T002,seda,faeces,,20-22,,2026-11-27,TEST01,barcode,2025,0.287,WLF,4.86,,,sample
+WLF_Seda_002,WLF_seda_20-22,WLF_Seda_002_E2,TST001,T003,seda,faeces,,20-22,,2026-11-27,TEST01,barcode,2025,0.312,WLF,,lo,,sample
+WLF_Seda_003,WLF_seda_30-32,WLF_Seda_003_E1,,T004,seda,faeces,,30-32,,2026-11-27,,wgs,2025,0.295,WLF,3.10,,,sample
+EBC_T01,EBC_T01,EBC_T01_E1,TST001,T005,blank,blank,,,,2026-11-27,TEST01,barcode,,,,,lo,,extraction_blank
+NTC_T01,NTC_T01,NTC_T01,TST001,T006,blank,blank,,,,2026-11-27,TEST01,barcode,,,,,,,pcr_negative

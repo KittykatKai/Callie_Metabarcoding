@@ -7,6 +7,7 @@ sedaDNA metabarcoding pipeline for the Gibidumsee sediment cores (trnL P6 and 12
 * OBITools4 Release 4.5.0, native Apple Silicon build, installed in `/usr/local/bin`
 * Check the install: `obigrep --version`
 * Documentation: https://obitools4.metabarcoding.org
+* Snakemake 9.24 in its own conda environment: create it once with `conda env create -f environment.yml`, then `conda activate snakemake` before running the pipeline
 
 ## Layout
 
